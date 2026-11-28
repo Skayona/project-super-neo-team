@@ -8,7 +8,7 @@ from typing import Any
 
 from rich.console import Console
 
-from assistant.contacts.fields import Birthday
+from assistant.contacts.fields import Birthday, Phone
 from assistant.contacts.record import Record, RecordData
 from assistant.core import (
     ContactExistsError,
@@ -62,7 +62,8 @@ class AddressBook(UserDict[str, Record]):
 
         phone_query = ""
         if re.fullmatch(r"[\d\s()+.-]+", query):
-            phone_query = re.sub(r"\D", "", query)
+            compact_query = re.sub(r"[^\d+]", "", query)
+            phone_query = re.sub(r"\D", "", Phone.normalize(compact_query))
 
         matches = []
         for record in self.values():
