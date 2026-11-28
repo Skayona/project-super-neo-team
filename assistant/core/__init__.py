@@ -1,12 +1,14 @@
 """Core package containing exceptions and base field types."""
 
 from assistant.core.base_field import BaseField
-from assistant.core.command import Command, MutationCommand
+from assistant.core.command import Category, Command, MutationCommand
 from assistant.core.command_result import CommandResult
 from assistant.core.exceptions import (
     AddressValidationError,
     AlreadyExistsError,
     AssistantError,
+    BirthdayExistsError,
+    BirthdayNotFoundError,
     BirthdayValidationError,
     ContactExistsError,
     ContactNotFoundError,
@@ -37,6 +39,8 @@ __all__ = [
     "PhoneValidationError",
     "EmailValidationError",
     "BirthdayValidationError",
+    "BirthdayNotFoundError",
+    "BirthdayExistsError",
     "AddressValidationError",
     "NoteValidationError",
     "TagValidationError",
@@ -54,4 +58,5 @@ __all__ = [
     "keyword_match",
     "similar_cmd",
     "MutationCommand",
+    "Category",
 ]

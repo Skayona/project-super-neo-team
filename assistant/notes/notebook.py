@@ -6,7 +6,7 @@ from typing import Any
 
 from rich.console import Console
 
-from assistant.core.exceptions import NoteExistsError, NoteNotFoundError
+from assistant.core import NoteExistsError, NoteNotFoundError
 from assistant.notes.fields import NoteTag
 from assistant.notes.note import Note
 

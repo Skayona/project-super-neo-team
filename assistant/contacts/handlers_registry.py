@@ -11,15 +11,16 @@ from assistant.contacts.command_keys import ContactCommandKeys
 from assistant.contacts.fields import Address, Birthday, Email, Phone
 from assistant.contacts.keywords import get_keywords
 from assistant.contacts.record import Record
-from assistant.core.command import Command, MutationCommand
-from assistant.core.exceptions import (
+from assistant.core import (
     AlreadyExistsError,
+    Command,
     ContactNotFoundError,
+    MutationCommand,
     PhoneExistsError,
     UsageError,
+    input_error,
 )
-from assistant.core.input_error_decorator import input_error
-from assistant.ui.views import (
+from assistant.ui import (
     format_card,
     format_info,
     format_success,

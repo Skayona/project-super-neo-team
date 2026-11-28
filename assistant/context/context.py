@@ -4,9 +4,9 @@ from dataclasses import dataclass
 
 from rich.console import Console
 
-from assistant.contacts.address_book import AddressBook
-from assistant.notes.notebook import Notebook
-from assistant.storage.storage import (
+from assistant.contacts import AddressBook
+from assistant.notes import Notebook
+from assistant.storage import (
     load_address_book,
     load_notebook,
     save_address_book,

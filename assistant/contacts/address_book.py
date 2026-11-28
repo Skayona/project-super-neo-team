@@ -10,12 +10,12 @@ from rich.console import Console
 
 from assistant.contacts.fields import Birthday
 from assistant.contacts.record import Record, RecordData
-from assistant.core.exceptions import (
+from assistant.core import (
     ContactExistsError,
     ContactNotFoundError,
     UsageError,
 )
-from assistant.ui.views import format_warn
+from assistant.ui import format_warn
 
 console = Console()
 

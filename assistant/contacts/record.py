@@ -4,7 +4,7 @@ from contextlib import suppress
 from typing import Any, TypedDict
 
 from assistant.contacts.fields import Address, Birthday, Email, Name, Phone
-from assistant.core.exceptions import (
+from assistant.core import (
     BirthdayExistsError,
     BirthdayNotFoundError,
     NotFoundError,
