@@ -2,8 +2,6 @@
 
 from dataclasses import dataclass
 
-from rich.console import Console
-
 from assistant.contacts import AddressBook
 from assistant.notes import Notebook
 from assistant.storage import (
@@ -12,8 +10,6 @@ from assistant.storage import (
     save_address_book,
     save_notebook,
 )
-
-console = Console()
 
 
 @dataclass
