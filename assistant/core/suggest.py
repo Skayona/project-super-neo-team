@@ -18,18 +18,21 @@ def keyword_match(
 ) -> list[str]:
     """Match input words against command keywords."""
     normalized_command = command.lower().replace("’", "'")
-    words = re.findall(r"\w+(?:'\w+)*", normalized_command)
 
-    # Unigrams, bigrams and trigrams
-    format_command = set(words)
+    hyphenated_words = re.findall(r"\w+(?:['-]\w+)*", normalized_command)
+    plain_words = re.findall(r"\w+(?:'\w+)*", normalized_command)
 
-    format_command.update(
-        " ".join(words[i : i + 2]) for i in range(len(words) - 1)
-    )
+    format_command: set[str] = set()
+    for words in (hyphenated_words, plain_words):
+        format_command.update(words)
 
-    format_command.update(
-        " ".join(words[i : i + 3]) for i in range(len(words) - 2)
-    )
+        format_command.update(
+            " ".join(words[i : i + 2]) for i in range(len(words) - 1)
+        )
+
+        format_command.update(
+            " ".join(words[i : i + 3]) for i in range(len(words) - 2)
+        )
 
     matches_dict: dict[str, int] = {}
     for key, value in commands.items():
@@ -37,7 +40,7 @@ def keyword_match(
             continue
         matches = format_command & set(value.keywords)
         if matches:
-            score = len(matches)
+            score = sum(1 + match.count("-") for match in matches)
             matches_dict[key] = score
 
     sorted_matches = sorted(
