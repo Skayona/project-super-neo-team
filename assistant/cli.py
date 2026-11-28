@@ -6,8 +6,7 @@ from enum import Enum
 from prompt_toolkit import PromptSession
 from rich.console import Console
 
-from assistant.contacts import build_commands as build_contacts_commands
-from assistant.contacts.command_keys import ContactCommandKeys
+from assistant.contacts import ContactCommandKeys, build_contacts_commands
 from assistant.context import AssistantContext
 from assistant.core import (
     AssistantError,
@@ -18,14 +17,11 @@ from assistant.core import (
     similar_cmd,
 )
 from assistant.general import (
-    build_commands as build_general_commands,
-)
-from assistant.general import (
+    GeneralCommandKeys,
+    build_general_commands,
     exit_handler,
 )
-from assistant.general.command_keys import GeneralCommandKeys
-from assistant.notes.command_keys import NotesCommandKeys
-from assistant.notes.handlers_registry import build_notes_commands
+from assistant.notes import NotesCommandKeys, build_notes_commands
 from assistant.ui import (
     format_error,
     format_welcome,

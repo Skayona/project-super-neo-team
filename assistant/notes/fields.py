@@ -2,8 +2,7 @@
 
 import re
 
-from assistant.core.base_field import BaseField
-from assistant.core.exceptions import NoteValidationError, TagValidationError
+from assistant.core import BaseField, NoteValidationError, TagValidationError
 
 
 class NoteTitle(BaseField):

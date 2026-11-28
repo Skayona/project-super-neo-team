@@ -4,7 +4,7 @@ from collections.abc import Iterable
 from datetime import datetime
 from typing import Any
 
-from assistant.core.exceptions import NotFoundError
+from assistant.core import NotFoundError
 from assistant.notes.fields import NoteContent, NoteTag, NoteTitle
 
 DISPLAY_FORMAT = "%d.%m.%Y %H:%M"

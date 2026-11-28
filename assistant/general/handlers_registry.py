@@ -5,11 +5,11 @@ from functools import partial
 from rich.panel import Panel
 from rich.table import Table
 
-from assistant.context.context import AssistantContext
-from assistant.core.command import Command
+from assistant.context import AssistantContext
+from assistant.core import Command
 from assistant.general.command_keys import GeneralCommandKeys
 from assistant.general.keywords import get_keywords
-from assistant.ui.views import format_command_card, format_help, format_info
+from assistant.ui import format_command_card, format_help, format_info
 
 
 def hello_handler(_: list[str]) -> Panel:
@@ -45,6 +45,7 @@ def build_commands(
     commands: dict[str, Command],
 ) -> dict[str, Command]:
     """Build the general command definitions."""
+
     def get_exit_command(command: GeneralCommandKeys) -> Command:
         return Command(
             handler=partial(exit_handler, ctx),

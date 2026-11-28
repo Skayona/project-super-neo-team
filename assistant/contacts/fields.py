@@ -3,9 +3,9 @@
 import re
 from datetime import date, datetime
 
-from assistant.core.base_field import BaseField
-from assistant.core.exceptions import (
+from assistant.core import (
     AddressValidationError,
+    BaseField,
     BirthdayValidationError,
     EmailValidationError,
     NameValidationError,

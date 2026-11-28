@@ -8,9 +8,9 @@ from typing import Any
 
 from rich.console import Console
 
-from assistant.contacts.address_book import AddressBook
-from assistant.core.exceptions import AssistantError
-from assistant.notes.notebook import Notebook
+from assistant.contacts import AddressBook
+from assistant.core import AssistantError
+from assistant.notes import Notebook
 
 _console = Console()
 

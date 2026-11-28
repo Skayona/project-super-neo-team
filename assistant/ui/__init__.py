@@ -3,6 +3,7 @@
 from assistant.ui.completer import init_assistant_completer
 from assistant.ui.views import (
     format_card,
+    format_command_card,
     format_error,
     format_help,
     format_info,
@@ -22,4 +23,5 @@ __all__ = [
     "format_help",
     "format_warn",
     "format_welcome",
+    "format_command_card",
 ]

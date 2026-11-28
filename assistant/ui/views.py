@@ -160,9 +160,7 @@ def format_command_card(
         if similar:
             message += f"\nМожливо, ви мали на увазі: {', '.join(similar)}"
 
-        message += (
-            f"\nВведіть '{help_command}', щоб побачити всі команди."
-        )
+        message += f"\nВведіть '{help_command}', щоб побачити всі команди."
 
         return format_error(message)
 

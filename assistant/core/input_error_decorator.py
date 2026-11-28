@@ -6,7 +6,7 @@ from typing import Any
 
 from assistant.core.command_result import CommandResult
 from assistant.core.exceptions import AssistantError, UsageError
-from assistant.ui.views import format_error
+from assistant.ui import format_error
 
 
 def failed(message: str) -> CommandResult:
@@ -16,6 +16,7 @@ def failed(message: str) -> CommandResult:
 
 def input_error(func: Callable[..., Any]) -> Callable[..., Any]:
     """Wrap a handler with input error conversion."""
+
     @wraps(func)
     def inner(*args: Any, **kwargs: Any) -> Any:
         try:
