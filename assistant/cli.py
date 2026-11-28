@@ -134,7 +134,8 @@ def run_loop(
             if confirmation != "y":
                 continue
 
-            command = commands[suggested_command]
+            command_key = suggested_command
+            command = commands[command_key]
 
         try:
             result = command.handler(args)
