@@ -65,27 +65,39 @@ def _parse_note_args(
     return title, content, tags
 
 
-def _render_notes_table(title: str, notes: list[Note]) -> Table | Panel:
-    rows = [
-        [
+def _render_notes_table(
+    title: str,
+    notes: Iterable[Note],
+    *,
+    include_timestamps: bool = True,
+    with_tag_prefix: bool = True,
+) -> Table | Panel:
+    """Render notes with optional timestamps and tag prefixes."""
+    headers = ["Заголовок", "Текст", "Теги"]
+
+    if include_timestamps:
+        headers.extend(["Створено", "Оновлено"])
+
+    rows = []
+
+    for note in notes:
+        row = [
             note.title.value,
             note.content.value,
-            ", ".join(
-                f"#{tag.value}"
-                for tag in sorted(note.tags, key=lambda tag: tag.value)
-            )
-            or "—",
-            note.created_at_display,
-            note.updated_at_display,
+            format_tags(note, with_prefix=with_tag_prefix),
         ]
-        for note in notes
-    ]
 
-    return format_table(
-        title,
-        ["Заголовок", "Текст", "Теги", "Створено", "Оновлено"],
-        rows,
-    )
+        if include_timestamps:
+            row.extend(
+                [
+                    note.created_at_display,
+                    note.updated_at_display,
+                ]
+            )
+
+        rows.append(row)
+
+    return format_table(title, headers, rows)
 
 
 @input_error
@@ -116,17 +128,12 @@ def show_note(notebook: Notebook, args: list[str]) -> CommandResult:
     title = " ".join(args)
     note = get_note(notebook, title)
 
-    tags = (
-        ", ".join(f"#{tag}" for tag in sorted(t.value for t in note.tags))
-        or "—"
-    )
-
     return CommandResult(
         format_card(
             note.title.value,
             {
                 "Текст": note.content.value,
-                "Теги": tags,
+                "Теги": format_tags(note, with_prefix=True),
                 "Створено": note.created_at_display,
                 "Оновлено": note.updated_at_display,
             },
@@ -273,9 +280,13 @@ def delete_note(notebook: Notebook, args: list[str]) -> CommandResult:
     )
 
 
-def format_tags(note: Note) -> str:
-    """Format a note's tags for display."""
-    return ", ".join(sorted(tag.value for tag in note.tags)) or "—"
+def format_tags(note: Note, *, with_prefix: bool = False) -> str:
+    """Format a note's sorted tags for display."""
+    prefix = "#" if with_prefix else ""
+    return (
+        ", ".join(f"{prefix}{tag}" 
+                  for tag in sorted(t.value for t in note.tags)) or "—"
+    )
 
 
 @input_error
@@ -321,19 +332,20 @@ def find_tag(notebook: Notebook, args: list[str]) -> Table | Panel:
     """Find notes by one or more tags."""
     match_all = MATCH_ALL_FLAG in args
     tags = [arg for arg in args if arg != MATCH_ALL_FLAG]
+
     if not tags:
         raise UsageError("Вкажіть хоча б один тег.")
 
     notes = notebook.find_by_tags(*tags, match_all=match_all)
+
     if not notes:
         return format_info("Нотаток з такими тегами не знайдено.")
 
-    rows = [
-        [note.title.value, note.content.value, format_tags(note)]
-        for note in sorted(notes, key=lambda n: n.title.value.casefold())
-    ]
-    return format_table(
-        "Нотатки за тегами", ["Заголовок", "Текст", "Теги"], rows
+    return _render_notes_table(
+        "Нотатки за тегами",
+        sorted(notes, key=lambda n: n.title.value.casefold()),
+        include_timestamps=False,
+        with_tag_prefix=False,
     )
 
 
@@ -369,19 +381,6 @@ def complete_tags(notebook: Notebook, args: list[str]) -> list[str]:
     options = [*sorted(notebook.all_tags()), MATCH_ALL_FLAG]
     return [option for option in options if option not in used]
 
-
-def _render_notes(title: str, notes: Iterable[Note]) -> Table | Panel:
-    rows = [
-        [
-            note.title.value,
-            note.content.value,
-            ", ".join(sorted(tag.value for tag in note.tags)) or "—",
-        ]
-        for note in notes
-    ]
-    return format_table(title, ["Заголовок", "Текст", "Теги"], rows)
-
-
 @input_error
 def sort_notes(notebook: Notebook, args: list[str]) -> Table | Panel | Group:
     """Display notes sorted or grouped by tag."""
@@ -391,12 +390,22 @@ def sort_notes(notebook: Notebook, args: list[str]) -> Table | Panel | Group:
     if args and notebook:
         return Group(
             *(
-                _render_notes(tag, notes)
+                _render_notes_table(
+                    tag,
+                    notes,
+                    include_timestamps=False,
+                    with_tag_prefix=False,
+                )
                 for tag, notes in notebook.group_by_tags().items()
             )
         )
 
-    return _render_notes("Нотатки за тегами", notebook.sort_by_tags())
+    return _render_notes_table(
+        "Нотатки за тегами",
+        notebook.sort_by_tags(),
+        include_timestamps=False,
+        with_tag_prefix=False,
+    )
 
 
 def build_notes_commands(notebook: Notebook) -> dict[str, Command]:
