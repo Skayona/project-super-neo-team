@@ -382,6 +382,7 @@ def _render_notes(title: str, notes: Iterable[Note]) -> Table | Panel:
     return format_table(title, ["Заголовок", "Текст", "Теги"], rows)
 
 
+@input_error
 def sort_notes(notebook: Notebook, args: list[str]) -> Table | Panel | Group:
     """Display notes sorted or grouped by tag."""
     if args and args != ["--group"]:
