@@ -5,6 +5,7 @@ from datetime import datetime
 from typing import Any
 
 from assistant.core import (
+    AssistantError,
     DeserializationResult,
     NoteExistsError,
     NoteNotFoundError,
@@ -168,7 +169,7 @@ class Notebook(UserDict[str, Note]):
                 continue
             try:
                 notebook.add_note(Note.from_dict(item))
-            except Exception:
+            except (KeyError, TypeError, ValueError, AssistantError):
                 skipped += 1
 
         messages: tuple[str, ...] = ()

@@ -8,6 +8,11 @@ class BaseField(ABC):
 
     def __init__(self, value: str) -> None:
         """Initialize a field with a validated value."""
+        if not isinstance(value, str):
+            raise TypeError(
+                f"{type(self).__name__} expects str, "
+                f"got {type(value).__name__}"
+            )
         normalized = self.normalize(value)
         self.validate(normalized)
         self.value = normalized
