@@ -88,7 +88,10 @@ def add_contact(book: AddressBook, args: list[str]) -> Panel:
 @input_error
 def delete_contact(book: AddressBook, args: list[str]) -> Panel:
     """Delete a contact."""
-    name, *_ = args
+    if len(args) != 1:
+        raise UsageError("Вкажіть одне ім'я контакту.")
+
+    name = args[0]
     book.delete(name)
     return format_success(f"Контакт {name} видалено.")
 
@@ -108,6 +111,7 @@ def find_contact(book: AddressBook, args: list[str]) -> Table | Panel:
     return render_contacts_table(matches, "Результати пошуку")
 
 
+@input_error
 def show_all_contacts(book: AddressBook, args: list[str]) -> Table | Panel:
     """Display all contacts."""
     if args:
@@ -180,7 +184,10 @@ def delete_phone(book: AddressBook, args: list[str]) -> Panel:
 @input_error
 def add_birthday(book: AddressBook, args: list[str]) -> Panel:
     """Set a contact's birthday."""
-    name, date, *_ = args
+    if len(args) != 2:
+        raise UsageError("Вкажіть ім'я контакту та дату народження.")
+
+    name, date = args
     record = get_record(book, name)
     record.add_birthday(date)
     return format_success("День народження додано.")
@@ -209,6 +216,9 @@ def change_birthday(book: AddressBook, args: list[str]) -> Panel:
 @input_error
 def delete_birthday(book: AddressBook, args: list[str]) -> Panel:
     """Remove a contact's birthday."""
+    if len(args) != 1:
+        raise UsageError("Вкажіть одне ім'я контакту.")
+
     name = args[0]
     record = get_record(book, name)
     record.delete_birthday()
