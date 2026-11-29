@@ -196,7 +196,10 @@ def add_birthday(book: AddressBook, args: list[str]) -> Panel:
 @input_error
 def show_birthday(book: AddressBook, args: list[str]) -> Panel:
     """Display a contact's birthday."""
-    name, *_ = args
+    if len(args) != 1:
+        raise UsageError("Вкажіть одне ім'я контакту.")
+
+    name = args[0]
     record = get_record(book, name)
     if record.birthday is None:
         return format_info("Дата народження не вказана")

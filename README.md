@@ -129,6 +129,11 @@ assistant/
   ruff check assistant
   ```
 
+- **Перевірка форматування (Ruff Formatter):**
+  ```bash
+  ruff format --check assistant
+  ```
+
 - **Автоматичне виправлення простих помилок стилю:**
   ```bash
   ruff check --fix assistant
@@ -136,8 +141,13 @@ assistant/
 
 - **Запуск усіх перевірок разом:**
   ```bash
-  mypy assistant && ruff check assistant
+  mypy assistant \
+    && ruff check assistant \
+    && ruff format --check assistant
   ```
+
+`ruff check` перевіряє ліміт `E501`, а `ruff format --check` виявляє
+проблеми форматування, зокрема зайві пробіли.
 
 ## 7. Команда та ролі
 
