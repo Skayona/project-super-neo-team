@@ -9,6 +9,7 @@ from typing import Any
 from assistant.contacts.fields import Birthday, Phone
 from assistant.contacts.record import Record, RecordData
 from assistant.core import (
+    AssistantError,
     ContactExistsError,
     ContactNotFoundError,
     DeserializationResult,
@@ -158,7 +159,7 @@ class AddressBook(UserDict[str, Record]):
 
             try:
                 book.add_record(Record.from_dict(record_data))
-            except Exception:
+            except (KeyError, TypeError, ValueError, AssistantError):
                 skipped += 1
 
         messages: tuple[str, ...] = ()
