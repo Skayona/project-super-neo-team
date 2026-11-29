@@ -16,12 +16,9 @@ from assistant.core import (
     UsageError,
     input_error,
 )
-from assistant.notes.command_keys import NotesCommandKeys
-from assistant.notes.fields import NoteTag
-from assistant.notes.keywords import get_keywords
-from assistant.notes.note import Note
-from assistant.notes.notebook import Notebook
-from assistant.ui import (
+from assistant.notes import Note, Notebook, NotesCommandKeys, NoteTag
+from assistant.ui.note_keywords import get_keywords
+from assistant.ui.views import (
     format_card,
     format_error,
     format_info,

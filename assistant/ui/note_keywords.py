@@ -1,6 +1,6 @@
 """Map note commands to search keywords."""
 
-from assistant.notes.command_keys import NotesCommandKeys
+from assistant.notes import NotesCommandKeys
 
 ADD_NOTE_KEYWORDS: tuple[str, ...] = (
     "додай",

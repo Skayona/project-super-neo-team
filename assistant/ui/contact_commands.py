@@ -6,11 +6,15 @@ from functools import partial
 from rich.panel import Panel
 from rich.table import Table
 
-from assistant.contacts.address_book import AddressBook
-from assistant.contacts.command_keys import ContactCommandKeys
-from assistant.contacts.fields import Address, Birthday, Email, Phone
-from assistant.contacts.keywords import get_keywords
-from assistant.contacts.record import Record
+from assistant.contacts import (
+    Address,
+    AddressBook,
+    Birthday,
+    ContactCommandKeys,
+    Email,
+    Phone,
+    Record,
+)
 from assistant.core import (
     AlreadyExistsError,
     Command,
@@ -20,7 +24,8 @@ from assistant.core import (
     UsageError,
     input_error,
 )
-from assistant.ui import (
+from assistant.ui.contact_keywords import get_keywords
+from assistant.ui.views import (
     format_card,
     format_info,
     format_success,
@@ -355,7 +360,7 @@ def complete_name_and_phone(book: AddressBook, args: list[str]) -> list[str]:
     return []
 
 
-def build_commands(book: AddressBook) -> dict[str, Command]:
+def build_contacts_commands(book: AddressBook) -> dict[str, Command]:
     """Build the contact command definitions."""
     return {
         ContactCommandKeys.ADD_CONTACT: MutationCommand(

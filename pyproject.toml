@@ -49,6 +49,7 @@ ignore = ["D203", "D213"]
 
 [tool.ruff.lint.per-file-ignores]
 "assistant/core/__init__.py" = ["TID251"]
+"assistant/core/input_error_decorator.py" = ["TID251"]
 "assistant/contacts/__init__.py" = ["TID251"]
 "assistant/context/__init__.py" = ["TID251"]
 "assistant/general/__init__.py" = ["TID251"]

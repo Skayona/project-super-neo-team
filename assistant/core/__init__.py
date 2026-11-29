@@ -3,6 +3,7 @@
 from assistant.core.base_field import BaseField
 from assistant.core.command import Category, Command, MutationCommand
 from assistant.core.command_result import CommandResult
+from assistant.core.deserialization_result import DeserializationResult
 from assistant.core.exceptions import (
     AddressValidationError,
     AlreadyExistsError,
@@ -59,4 +60,5 @@ __all__ = [
     "similar_cmd",
     "MutationCommand",
     "Category",
+    "DeserializationResult",
 ]

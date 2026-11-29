@@ -6,13 +6,9 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 from typing import Any
 
-from rich.console import Console
-
 from assistant.contacts import AddressBook
-from assistant.core import AssistantError
+from assistant.core import AssistantError, DeserializationResult
 from assistant.notes import Notebook
-
-_console = Console()
 
 STORAGE_DIR = Path.home() / "assistant_storage"
 CONTACTS_FILE = STORAGE_DIR / "address_book.json"
@@ -26,40 +22,45 @@ def save_address_book(
     save_json(book.to_dict(), file_path)
 
 
-def load_address_book(file_path: Path = CONTACTS_FILE) -> AddressBook:
+def load_address_book(
+    file_path: Path = CONTACTS_FILE,
+) -> DeserializationResult[AddressBook]:
     """Load the address book from JSON."""
     try:
         return AddressBook.from_dict(load_json(file_path))
     except FileNotFoundError:
-        return AddressBook()
+        return DeserializationResult(AddressBook())
     except (OSError, ValueError, KeyError, TypeError, AssistantError):
-        AddressBook.print_unpack_book_error()
-        return AddressBook()
+        return DeserializationResult(
+            AddressBook(),
+            (
+                "Файл адресної книги пошкоджено або недоступний. "
+                "Завантажено порожню книгу.",
+            ),
+        )
 
 
-def save_notebook(
-    notebook: Notebook, file_path: Path = NOTES_FILE
-) -> None:
+def save_notebook(notebook: Notebook, file_path: Path = NOTES_FILE) -> None:
     """Save the notebook as JSON."""
     save_json(notebook.to_dict(), file_path)
 
 
-def load_notebook(file_path: Path = NOTES_FILE) -> Notebook:
+def load_notebook(
+    file_path: Path = NOTES_FILE,
+) -> DeserializationResult[Notebook]:
     """Load the notebook from JSON."""
     try:
         return Notebook.from_dict(load_json(file_path))
     except FileNotFoundError:
-        return Notebook()
+        return DeserializationResult(Notebook())
     except (OSError, ValueError, KeyError, TypeError, AssistantError):
-        from assistant.ui.views import format_warn
-
-        _console.print(
-            format_warn(
+        return DeserializationResult(
+            Notebook(),
+            (
                 "Файл нотаток пошкоджено або недоступний. "
-                "Завантажено порожній нотатник."
-            )
+                "Завантажено порожній нотатник.",
+            ),
         )
-        return Notebook()
 
 
 def save_json(data: object, file_path: Path) -> None:
