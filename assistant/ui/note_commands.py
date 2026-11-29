@@ -284,8 +284,10 @@ def format_tags(note: Note, *, with_prefix: bool = False) -> str:
     """Format a note's sorted tags for display."""
     prefix = "#" if with_prefix else ""
     return (
-        ", ".join(f"{prefix}{tag}" 
-                  for tag in sorted(t.value for t in note.tags)) or "—"
+        ", ".join(
+            f"{prefix}{tag}" for tag in sorted(t.value for t in note.tags)
+        )
+        or "—"
     )
 
 
@@ -380,6 +382,7 @@ def complete_tags(notebook: Notebook, args: list[str]) -> list[str]:
     used = set(args)
     options = [*sorted(notebook.all_tags()), MATCH_ALL_FLAG]
     return [option for option in options if option not in used]
+
 
 @input_error
 def sort_notes(notebook: Notebook, args: list[str]) -> Table | Panel | Group:
