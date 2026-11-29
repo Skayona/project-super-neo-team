@@ -62,7 +62,7 @@ def parse_input(user_input: str) -> tuple[str, list[str]]:
 def run_loop(
     ctx: AssistantContext,
     commands: dict[str, Command],
-    session: PromptSession,
+    session: PromptSession[str],
 ) -> None:
     """Prompt for and execute commands."""
     while True:

@@ -24,7 +24,7 @@ class Note:
         tags: Iterable[str] = (),
         created_at: datetime | None = None,
         updated_at: datetime | None = None,
-    ):
+    ) -> None:
         """Initialize a note."""
         self.title = NoteTitle(title)
         self.content = NoteContent(content)
