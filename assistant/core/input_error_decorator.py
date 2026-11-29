@@ -2,10 +2,15 @@
 
 from collections.abc import Callable
 from functools import wraps
-from typing import Any
+from typing import ParamSpec, TypeVar
+
+from rich.console import RenderableType
 
 from assistant.core.command_result import CommandResult
 from assistant.core.exceptions import AssistantError, UsageError
+
+P = ParamSpec("P")
+R = TypeVar("R", bound=CommandResult | RenderableType)
 
 
 def failed(message: str) -> CommandResult:
@@ -13,11 +18,11 @@ def failed(message: str) -> CommandResult:
     return CommandResult(changed=False, error_message=message)
 
 
-def input_error(func: Callable[..., Any]) -> Callable[..., Any]:
+def input_error(func: Callable[P, R]) -> Callable[P, CommandResult]:
     """Wrap a handler with input error conversion."""
 
     @wraps(func)
-    def inner(*args: Any, **kwargs: Any) -> Any:
+    def inner(*args: P.args, **kwargs: P.kwargs) -> CommandResult:
         try:
             result = func(*args, **kwargs)
         except UsageError:
