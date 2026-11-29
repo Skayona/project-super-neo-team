@@ -4,13 +4,13 @@ from collections import Counter, UserDict
 from datetime import datetime
 from typing import Any
 
-from rich.console import Console
-
-from assistant.core import NoteExistsError, NoteNotFoundError
+from assistant.core import (
+    DeserializationResult,
+    NoteExistsError,
+    NoteNotFoundError,
+)
 from assistant.notes.fields import NoteTag
 from assistant.notes.note import Note
-
-_console = Console()
 
 
 class Notebook(UserDict[str, Note]):
@@ -147,11 +147,20 @@ class Notebook(UserDict[str, Note]):
         return {key: note.to_dict() for key, note in self.items()}
 
     @classmethod
-    def from_dict(cls, data: dict[str, Any]) -> "Notebook":
+    def from_dict(
+        cls, data: dict[str, Any]
+    ) -> DeserializationResult["Notebook"]:
         """Build a notebook from serialized notes."""
-        from assistant.ui.views import format_warn
-
         notebook = cls()
+        if not isinstance(data, dict):
+            return DeserializationResult(
+                notebook,
+                (
+                    "Файл нотаток пошкоджено або недоступний. "
+                    "Завантажено порожній нотатник.",
+                ),
+            )
+
         skipped = 0
         for item in data.values():
             if not isinstance(item, dict):
@@ -162,12 +171,10 @@ class Notebook(UserDict[str, Note]):
             except Exception:
                 skipped += 1
 
-        if skipped:
-            _console.print(
-                format_warn(
-                    "Під час завантаження нотатника було пропущено "
-                    f"некоректних записів: {skipped}.\n"
-                    "Некоректні записи будуть видалені з нотатника."
-                )
+        messages: tuple[str, ...] = ()
+        if skipped > 0:
+            messages = (
+                "Під час завантаження нотатника пропущено некоректних "
+                f"записів: {skipped}.",
             )
-        return notebook
+        return DeserializationResult(notebook, messages)

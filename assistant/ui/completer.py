@@ -12,7 +12,7 @@ from prompt_toolkit.filters import has_completions
 from prompt_toolkit.key_binding import KeyBindings, KeyPressEvent
 from prompt_toolkit.styles import Style
 
-from assistant.core.command import Command
+from assistant.core import Command
 
 
 def _quote_suggestion(value: str) -> str:

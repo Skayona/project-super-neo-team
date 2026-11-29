@@ -6,12 +6,11 @@ from typing import Any
 
 from assistant.core.command_result import CommandResult
 from assistant.core.exceptions import AssistantError, UsageError
-from assistant.ui import format_error
 
 
 def failed(message: str) -> CommandResult:
-    """Build a failed command result."""
-    return CommandResult(format_error(message), changed=False)
+    """Build a failed command result without presentation formatting."""
+    return CommandResult(changed=False, error_message=message)
 
 
 def input_error(func: Callable[..., Any]) -> Callable[..., Any]:

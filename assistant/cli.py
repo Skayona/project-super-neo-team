@@ -6,7 +6,7 @@ from enum import Enum
 from prompt_toolkit import PromptSession
 from rich.console import Console
 
-from assistant.contacts import ContactCommandKeys, build_contacts_commands
+from assistant.contacts import ContactCommandKeys
 from assistant.context import AssistantContext
 from assistant.core import (
     AssistantError,
@@ -21,9 +21,12 @@ from assistant.general import (
     build_general_commands,
     exit_handler,
 )
-from assistant.notes import NotesCommandKeys, build_notes_commands
+from assistant.notes import NotesCommandKeys
 from assistant.ui import (
+    build_contacts_commands,
+    build_notes_commands,
     format_error,
+    format_warn,
     format_welcome,
     init_assistant_completer,
 )
@@ -139,7 +142,10 @@ def run_loop(
             if isinstance(result, CommandResult):
                 if command.mutates and result.changed:
                     ctx.save_all()
-                console.print(result.output)
+                if result.error_message is not None:
+                    console.print(format_error(result.error_message))
+                elif result.output is not None:
+                    console.print(result.output)
             else:
                 console.print(result)
 
@@ -162,6 +168,8 @@ def run_loop(
 def main() -> None:
     """Start the assistant CLI."""
     assistant_ctx = AssistantContext.load()
+    for warning in assistant_ctx.load_warnings:
+        console.print(format_warn(warning))
 
     commands: dict[str, Command] = {}
     commands.update(build_contacts_commands(assistant_ctx.address_book))

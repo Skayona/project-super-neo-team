@@ -7,7 +7,8 @@ from rich.console import RenderableType
 
 @dataclass(frozen=True)
 class CommandResult:
-    """Return command output and mutation state."""
+    """Return command output, mutation state, or an unformatted error."""
 
-    output: RenderableType
+    output: RenderableType | None = None
     changed: bool = False
+    error_message: str | None = None

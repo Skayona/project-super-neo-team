@@ -1,6 +1,6 @@
 """Map contact commands to search keywords."""
 
-from assistant.contacts.command_keys import ContactCommandKeys
+from assistant.contacts import ContactCommandKeys
 
 ADD_CONTACT_KEYWORDS: tuple[str, ...] = (
     "додай",

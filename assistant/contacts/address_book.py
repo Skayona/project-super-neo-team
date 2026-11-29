@@ -6,18 +6,14 @@ from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 from typing import Any
 
-from rich.console import Console
-
 from assistant.contacts.fields import Birthday, Phone
 from assistant.contacts.record import Record, RecordData
 from assistant.core import (
     ContactExistsError,
     ContactNotFoundError,
+    DeserializationResult,
     UsageError,
 )
-from assistant.ui import format_warn
-
-console = Console()
 
 
 @dataclass(frozen=True)
@@ -140,22 +136,19 @@ class AddressBook(UserDict[str, Record]):
             return d.replace(year=year, month=3, day=1)
 
     @staticmethod
-    def print_unpack_book_error() -> None:
-        """Display a warning about invalid address-book data."""
-        console.print(
-            format_warn(
-                "Файл адресної книги пошкоджено або недоступний. "
-                "Завантажено порожню книгу."
-            )
-        )
-
-    @staticmethod
-    def from_dict(data: dict[str, Any]) -> "AddressBook":
+    def from_dict(
+        data: dict[str, Any],
+    ) -> DeserializationResult["AddressBook"]:
         """Build an address book from serialized records."""
         book = AddressBook()
         if not isinstance(data, dict):
-            AddressBook.print_unpack_book_error()
-            return book
+            return DeserializationResult(
+                book,
+                (
+                    "Файл адресної книги пошкоджено або недоступний. "
+                    "Завантажено порожню книгу.",
+                ),
+            )
 
         skipped = 0
         for record_data in data.values():
@@ -168,12 +161,10 @@ class AddressBook(UserDict[str, Record]):
             except Exception:
                 skipped += 1
 
-        if skipped:
-            console.print(
-                format_warn(
-                    "Під час завантаження книги було пропущено некоректних "
-                    f"записів: {skipped}.\n"
-                    "Некоректні аписи будуть видалені з книги."
-                )
+        messages: tuple[str, ...] = ()
+        if skipped > 0:
+            messages = (
+                "Під час завантаження книги пропущено некоректних записів: "
+                f"{skipped}.",
             )
-        return book
+        return DeserializationResult(book, messages)

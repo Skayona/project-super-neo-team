@@ -152,13 +152,3 @@ class Record:
                 with suppress(ValidationError):
                     setter(value)
         return record
-
-    def __str__(self) -> str:
-        """Format the contact for display."""
-        res = (
-            f"Contact name: {self.name.value}, phones: "
-            f"{'; '.join(p.value for p in self.phones)}"
-        )
-        if self.birthday:
-            res += f", birthday: {self.birthday.value}"
-        return res
