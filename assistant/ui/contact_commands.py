@@ -142,7 +142,10 @@ def render_contacts_table(
 @input_error
 def add_phone(book: AddressBook, args: list[str]) -> Panel:
     """Add a phone number to a contact."""
-    name, phone, *_ = args
+    if len(args) != 2:
+        raise UsageError("Вкажіть ім'я контакту та номер телефону.")
+
+    name, phone = args
     record = get_record(book, name)
     record.add_phone(phone)
     return format_success(f"Номер телефону {phone} додано до контакту {name}")
@@ -166,7 +169,10 @@ def show_phone(book: AddressBook, args: list[str]) -> Panel:
 @input_error
 def change_phone(book: AddressBook, args: list[str]) -> Panel:
     """Replace a contact's phone number."""
-    name, old_phone, new_phone, *_ = args
+    if len(args) != 3:
+        raise UsageError("Вкажіть ім'я контакту, старий та новий номери.")
+
+    name, old_phone, new_phone = args
     record = get_record(book, name)
     record.edit_phone(old_phone, new_phone)
     return format_success("Номер телефону оновлено.")
@@ -175,7 +181,10 @@ def change_phone(book: AddressBook, args: list[str]) -> Panel:
 @input_error
 def delete_phone(book: AddressBook, args: list[str]) -> Panel:
     """Delete a contact's phone number."""
-    name, phone, *_ = args
+    if len(args) != 2:
+        raise UsageError("Вкажіть ім'я контакту та номер телефону.")
+
+    name, phone = args
     record = get_record(book, name)
     record.delete_phone(phone)
     return format_success("Номер телефону видалено.")
@@ -209,8 +218,10 @@ def show_birthday(book: AddressBook, args: list[str]) -> Panel:
 @input_error
 def change_birthday(book: AddressBook, args: list[str]) -> Panel:
     """Replace a contact's birthday."""
-    name = args[0]
-    date = args[1]
+    if len(args) != 2:
+        raise UsageError("Вкажіть ім'я контакту та дату народження.")
+
+    name, date = args
     record = get_record(book, name)
     record.change_birthday(date)
     return format_success(f"Дату народження контакту {name} змінено")
@@ -279,7 +290,10 @@ def upcoming_birthdays(
 @input_error
 def add_email(book: AddressBook, args: list[str]) -> Panel:
     """Add an email address to a contact."""
-    name, email, *_ = args
+    if len(args) != 2:
+        raise UsageError("Вкажіть ім'я контакту та email.")
+
+    name, email = args
     record = get_record(book, name)
     if record.email is not None:
         raise AlreadyExistsError(
@@ -294,7 +308,10 @@ def add_email(book: AddressBook, args: list[str]) -> Panel:
 @input_error
 def change_email(book: AddressBook, args: list[str]) -> Panel:
     """Replace a contact's email address."""
-    name, email, *_ = args
+    if len(args) != 2:
+        raise UsageError("Вкажіть ім'я контакту та email.")
+
+    name, email = args
     record = get_record(book, name)
     record.edit_email(email)
     return format_success(f"Email контакту {name} змінено на {email}")
@@ -303,7 +320,10 @@ def change_email(book: AddressBook, args: list[str]) -> Panel:
 @input_error
 def delete_email(book: AddressBook, args: list[str]) -> Panel:
     """Remove a contact's email address."""
-    name, *_ = args
+    if len(args) != 1:
+        raise UsageError("Вкажіть одне ім'я контакту.")
+
+    name = args[0]
     record = get_record(book, name)
     record.delete_email()
     return format_success(f"Email контакту {name} видалено")
@@ -344,7 +364,10 @@ def change_address(book: AddressBook, args: list[str]) -> Panel:
 @input_error
 def delete_address(book: AddressBook, args: list[str]) -> Panel:
     """Remove a contact's address."""
-    name, *_ = args
+    if len(args) != 1:
+        raise UsageError("Вкажіть одне ім'я контакту.")
+
+    name = args[0]
     record = get_record(book, name)
     record.delete_address()
     return format_success(f"Адресу контакту {name} видалено")
