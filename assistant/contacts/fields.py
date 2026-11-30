@@ -58,7 +58,7 @@ class Email(BaseField):
     """Normalize and validate an email address."""
 
     MAX_LENGTH = 254
-    _PATTERN = re.compile(r"[\w.+-]+@[\w-]+(\.[\w-]+)+")
+    _PATTERN = re.compile(r"[\w+-]+(?:\.[\w+-]+)*@[\w-]+(\.[\w-]+)+")
 
     @classmethod
     def normalize(cls, value: str) -> str:
